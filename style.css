@@ -1,0 +1,118 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background: #f2f2f2;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* O CARD É O BOTÃO */
+
+#card {
+    width: 450px;
+    height: 450px;
+
+    background: black;
+
+    color: white;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px;
+
+    /* ESSENCIAL PARA O GIRO */
+    transform-style: preserve-3d;
+
+    perspective: 1000px;
+}
+
+
+/* INFORMAÇÃO DENTRO DO MESMO CARD */
+
+#informacao {
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+#informacao h2 {
+    font-size: 32px;
+
+    margin-bottom: 25px;
+}
+
+#informacao p {
+    font-size: 19px;
+
+    line-height: 1.6;
+}
+
+
+/* O CARD + INFORMAÇÃO GIRAM JUNTOS */
+
+#card.girar {
+    animation: girar 1.2s ease-in-out;
+}
+
+
+@keyframes girar {
+
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+#card:hover {
+    transform: scale(1.03);
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    #card {
+        width: 330px;
+        height: 330px;
+
+        padding: 25px;
+    }
+
+    #informacao h2 {
+        font-size: 25px;
+    }
+
+    #informacao p {
+        font-size: 16px;
+    }
+
+}
+```

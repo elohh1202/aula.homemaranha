@@ -1,0 +1,102 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Homem-Aranha</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="pagina">
+
+        <!-- A INFORMAÇÃO E O BOTÃO SÃO A MESMA COISA -->
+        <div id="card">
+
+            <div id="informacao">
+
+                <h2>TOQUE AQUI</h2>
+
+                <p>
+                    Descubra se a informação é verdadeira ou falsa!
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let clique = 0;
+
+        const card = document.getElementById("card");
+        const informacao = document.getElementById("informacao");
+
+
+        card.addEventListener("click", function () {
+
+            clique++;
+
+            // Reinicia a animação
+            card.classList.remove("girar");
+
+            void card.offsetWidth;
+
+            // Faz O CARD INTEIRO girar
+            card.classList.add("girar");
+
+
+            // INFORMAÇÃO FALSA
+            if (clique % 2 === 1) {
+
+                informacao.innerHTML = `
+                    <h2>🔴 FALSA</h2>
+
+                    <p>
+                        Peter conta para MJ, logo no começo do filme,
+                        que ele é o Homem-Aranha e ela recupera
+                        imediatamente todas as lembranças do
+                        relacionamento dos dois.
+                    </p>
+                `;
+
+            }
+
+
+            // INFORMAÇÃO VERDADEIRA
+            else {
+
+                informacao.innerHTML = `
+                    <h2>🟢 VERDADEIRA</h2>
+
+                    <p>
+                        Depois dos acontecimentos de
+                        <i>Homem-Aranha: Sem Volta Para Casa</i>,
+                        MJ não se lembra de Peter Parker.
+                        Em <i>Homem-Aranha: Um Novo Dia</i>,
+                        os dois voltam a se aproximar, mas não
+                        retomam imediatamente o namoro.
+                        A relação começa novamente a partir de
+                        uma amizade, deixando aberta a possibilidade
+                        de algo a mais no futuro.
+                    </p>
+                `;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
